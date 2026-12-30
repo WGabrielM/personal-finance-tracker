@@ -9,7 +9,7 @@ In VS Code, press `Ctrl+Shift+V` (`Cmd+Shift+V` on a Mac) to read it formatted.
 A step is checked in its own pull request, so on `main` a checked step is a merged step.
 
 - [x] 1. Project setup
-- [ ] 2. Layout and styling
+- [x] 2. Layout and styling
 - [ ] 3. Transaction types and list
 - [ ] 4. Add form with validation
 - [ ] 5. Shared state and totals
@@ -28,8 +28,11 @@ docs/          this journal
 public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
-  App.tsx      the first component
-  index.css    base styles for the whole page
+  App.tsx      the page: puts the components together
+  index.css    loads Tailwind and defines our colors
+  components/
+    Header.tsx       the green bar at the top
+    SummaryCard.tsx  one card with a label and an amount
 index.html     the only HTML page
 ```
 
@@ -39,7 +42,6 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 | Folder | What goes in it | First needed |
 | --- | --- | --- |
-| `src/components/` | Pieces of the screen, such as the header or a transaction row | Step 2 |
 | `src/domain/` | Types and money calculations, with no React and no browser code | Step 3 |
 | `src/storage/` | Code that saves and loads data in the browser | Step 6 |
 
@@ -61,4 +63,14 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 ### Step 2: layout and styling
 
-To decide before we start: how to write the styles. The main options are CSS Modules, Tailwind CSS and styled-components.
+**Tailwind CSS for the styles.** We style with small ready-made classes in the JSX, such as `p-5` for padding. Spacing and colors stay consistent, and the NativeWind library lets us use the same approach in the mobile app. The cost is long class lists. The other options were CSS Modules and styled-components.
+
+**Our own color names.** `index.css` defines `brand`, `income` and `expense`. If we change a color there, it changes everywhere it is used.
+
+**Phone first.** A class without a prefix applies to every screen size. `sm:grid-cols-3` applies only from 640 pixels wide, so the cards are stacked on a phone and side by side on a larger screen.
+
+**One component for the three cards.** `SummaryCard` receives the label, value and tone as props, so the design of the card lives in one place.
+
+**Full class names in the code.** Tailwind reads our files as text to find the classes we use. It would not find a name built in pieces, such as `text-${tone}`, so `SummaryCard` keeps the full names in the `toneClasses` object.
+
+**Fixed amounts for now.** The cards show 0.00 until step 5, when we calculate them from the transactions.

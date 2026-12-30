@@ -1,11 +1,8 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@import 'tailwindcss';
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+/* Each color here becomes a set of classes, such as bg-brand and text-brand. */
+@theme {
+  --color-brand: #0f766e;
+  --color-income: #15803d;
+  --color-expense: #b91c1c;
 }
