@@ -66,6 +66,8 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 ### Step 2: layout and styling
 
+**Yarn instead of npm.** Both install the same libraries from the same `package.json`, and Yarn is the one we prefer. We use Yarn 1, the version that `npm install --global yarn` gives you. The exact versions are now in `yarn.lock` instead of `package-lock.json`. We keep only one lock file, because two could disagree about the versions.
+
 **CSS Modules first, Tailwind CSS later.** We start with normal CSS to practice how it works. In step 5, after the list and the form exist, we rewrite the styles with Tailwind and compare the two on real components.
 
 **One CSS file per component.** Vite adds a unique code to each class name, so `.card` in one file cannot affect `.card` in another. In the browser it looks like `_card_1a2b3_1`.
