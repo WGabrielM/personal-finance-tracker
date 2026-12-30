@@ -4,6 +4,8 @@ A web app to record income and expenses, filter them, and see where the money go
 
 Built step by step with React and TypeScript. A mobile version comes after the web one.
 
+See the [project journal](docs/JOURNAL.md) for the progress, the folder structure and the reason behind each decision.
+
 ## Run it locally
 
 You need Node.js 22.12 or newer.
