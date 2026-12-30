@@ -10,7 +10,7 @@ A step is checked in its own pull request, so on `main` a checked step is a merg
 
 - [x] 1. Project setup
 - [x] 2. Layout and styling with CSS Modules
-- [ ] 3. Transaction types and list
+- [x] 3. Transaction types and list
 - [ ] 4. Add form with validation
 - [ ] 5. Move the styles to Tailwind CSS
 - [ ] 6. Shared state and totals
@@ -32,8 +32,15 @@ src/
   App.tsx      the page: puts the components together
   index.css    global styles and our colors
   components/
-    Header.tsx       the green bar at the top
-    SummaryCard.tsx  one card with a label and an amount
+    Header.tsx           the green bar at the top
+    SummaryCard.tsx      one card with a label and an amount
+    TransactionList.tsx  the list, or a message when it is empty
+    TransactionItem.tsx  one line of the list
+  domain/
+    transaction.ts       what a transaction is, and how to sort them
+    format.ts            turns cents and dates into text
+  data/
+    sampleTransactions.ts  invented data, until the form exists
 index.html     the only HTML page
 ```
 
@@ -45,10 +52,9 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 | Folder | What goes in it | First needed |
 | --- | --- | --- |
-| `src/domain/` | Types and money calculations, with no React and no browser code | Step 3 |
 | `src/storage/` | Code that saves and loads data in the browser | Step 7 |
 
-`domain` stays separate so that the mobile app can reuse it. React Native can run plain TypeScript, but it has no HTML or CSS, so the screens need to be written again.
+`domain` has only plain TypeScript, with no React and no HTML. It stays separate so that the mobile app can reuse it. React Native can run plain TypeScript, but it has no HTML or CSS, so the screens need to be written again.
 
 ## Decisions
 
@@ -81,3 +87,21 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 **One component for the three cards.** `SummaryCard` receives the label, value and tone as props, so the design of the card lives in one place. The tone has the same name as a CSS class, so `styles[tone]` picks the color.
 
 **Fixed amounts for now.** The cards show 0.00 until step 6, when we calculate them from the transactions.
+
+### Step 3: transaction types and list
+
+**One type describes a transaction.** `Transaction` in `domain/transaction.ts` lists every field. TypeScript then warns us anywhere we forget a field or misspell a category.
+
+**Money in cents, as whole numbers.** JavaScript cannot store most decimals exactly: `0.1 + 0.2` gives `0.30000000000000004`. Whole numbers add up exactly, so we store `1250` and show `12.50`.
+
+**The amount is always positive.** The `type` field says if the money came in or went out, so there is only one place to look.
+
+**Dates as YYYY-MM-DD text.** A transaction belongs to a day, not to an exact moment. This format also sorts correctly as text. JavaScript reads it as midnight in UTC, so `formatDate` formats in UTC too. Otherwise, Brazil would see the day before.
+
+**Categories come from one array.** The `Category` type is built from `CATEGORIES`, so the form can use the same array for its options in step 4.
+
+**Two components for the list.** `TransactionList` decides between the list and the empty message. `TransactionItem` draws one line.
+
+**A sign as well as a color.** `+` and `-` make the difference clear to people who cannot tell the green from the red.
+
+**Brazilian real, English format.** The interface is in English, so amounts look like `R$1,650.00`. Both settings are at the top of `domain/format.ts`.
