@@ -9,15 +9,16 @@ In VS Code, press `Ctrl+Shift+V` (`Cmd+Shift+V` on a Mac) to read it formatted.
 A step is checked in its own pull request, so on `main` a checked step is a merged step.
 
 - [x] 1. Project setup
-- [x] 2. Layout and styling
+- [x] 2. Layout and styling with CSS Modules
 - [ ] 3. Transaction types and list
 - [ ] 4. Add form with validation
-- [ ] 5. Shared state and totals
-- [ ] 6. Saving in the browser
-- [ ] 7. Filters and search
-- [ ] 8. Charts by category
-- [ ] 9. Tests, README and live demo
-- [ ] 10. Mobile app with React Native
+- [ ] 5. Move the styles to Tailwind CSS
+- [ ] 6. Shared state and totals
+- [ ] 7. Saving in the browser
+- [ ] 8. Filters and search
+- [ ] 9. Charts by category
+- [ ] 10. Tests, README and live demo
+- [ ] 11. Mobile app with React Native
 
 ## Folder structure
 
@@ -29,12 +30,14 @@ public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
   App.tsx      the page: puts the components together
-  index.css    loads Tailwind and defines our colors
+  index.css    global styles and our colors
   components/
     Header.tsx       the green bar at the top
     SummaryCard.tsx  one card with a label and an amount
 index.html     the only HTML page
 ```
+
+Each component has its styles beside it, in a file with the same name: `Header.tsx` uses `Header.module.css`.
 
 ### Planned
 
@@ -43,7 +46,7 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 | Folder | What goes in it | First needed |
 | --- | --- | --- |
 | `src/domain/` | Types and money calculations, with no React and no browser code | Step 3 |
-| `src/storage/` | Code that saves and loads data in the browser | Step 6 |
+| `src/storage/` | Code that saves and loads data in the browser | Step 7 |
 
 `domain` stays separate so that the mobile app can reuse it. React Native can run plain TypeScript, but it has no HTML or CSS, so the screens need to be written again.
 
@@ -63,14 +66,16 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 ### Step 2: layout and styling
 
-**Tailwind CSS for the styles.** We style with small ready-made classes in the JSX, such as `p-5` for padding. Spacing and colors stay consistent, and the NativeWind library lets us use the same approach in the mobile app. The cost is long class lists. The other options were CSS Modules and styled-components.
+**CSS Modules first, Tailwind CSS later.** We start with normal CSS to practice how it works. In step 5, after the list and the form exist, we rewrite the styles with Tailwind and compare the two on real components.
 
-**Our own color names.** `index.css` defines `brand`, `income` and `expense`. If we change a color there, it changes everywhere it is used.
+**One CSS file per component.** Vite adds a unique code to each class name, so `.card` in one file cannot affect `.card` in another. In the browser it looks like `_card_1a2b3_1`.
 
-**Phone first.** A class without a prefix applies to every screen size. `sm:grid-cols-3` applies only from 640 pixels wide, so the cards are stacked on a phone and side by side on a larger screen.
+**CSS variables for the colors.** `index.css` defines names such as `--color-brand` and `--color-income`. If we change a color there, it changes everywhere it is used.
 
-**One component for the three cards.** `SummaryCard` receives the label, value and tone as props, so the design of the card lives in one place.
+**Global CSS only for global things.** `index.css` holds the variables, the page background and font, and the removal of the browser's default margins. Everything else belongs to a component.
 
-**Full class names in the code.** Tailwind reads our files as text to find the classes we use. It would not find a name built in pieces, such as `text-${tone}`, so `SummaryCard` keeps the full names in the `toneClasses` object.
+**Phone first.** The normal rules are for small screens. `@media (min-width: 40rem)` then puts the cards side by side from 640 pixels wide.
 
-**Fixed amounts for now.** The cards show 0.00 until step 5, when we calculate them from the transactions.
+**One component for the three cards.** `SummaryCard` receives the label, value and tone as props, so the design of the card lives in one place. The tone has the same name as a CSS class, so `styles[tone]` picks the color.
+
+**Fixed amounts for now.** The cards show 0.00 until step 6, when we calculate them from the transactions.

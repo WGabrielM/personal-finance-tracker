@@ -1,8 +1,36 @@
-@import 'tailwindcss';
+/* Global styles: the only CSS that applies to the whole page. */
 
-/* Each color here becomes a set of classes, such as bg-brand and text-brand. */
-@theme {
+:root {
   --color-brand: #0f766e;
   --color-income: #15803d;
   --color-expense: #b91c1c;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-page: #f1f5f9;
+  --color-surface: #ffffff;
+
+  --shadow-card: 0 4px 8px rgb(15 23 42 / 0.12);
+  --page-width: 64rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
 }

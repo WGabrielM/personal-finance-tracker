@@ -1,0 +1,29 @@
+.card {
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.value {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.neutral {
+  color: var(--color-text);
+}
+
+.income {
+  color: var(--color-income);
+}
+
+.expense {
+  color: var(--color-expense);
+}
