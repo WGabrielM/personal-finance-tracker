@@ -9,15 +9,16 @@ In VS Code, press `Ctrl+Shift+V` (`Cmd+Shift+V` on a Mac) to read it formatted.
 A step is checked in its own pull request, so on `main` a checked step is a merged step.
 
 - [x] 1. Project setup
-- [ ] 2. Layout and styling
+- [x] 2. Layout and styling with CSS Modules
 - [ ] 3. Transaction types and list
 - [ ] 4. Add form with validation
-- [ ] 5. Shared state and totals
-- [ ] 6. Saving in the browser
-- [ ] 7. Filters and search
-- [ ] 8. Charts by category
-- [ ] 9. Tests, README and live demo
-- [ ] 10. Mobile app with React Native
+- [ ] 5. Move the styles to Tailwind CSS
+- [ ] 6. Shared state and totals
+- [ ] 7. Saving in the browser
+- [ ] 8. Filters and search
+- [ ] 9. Charts by category
+- [ ] 10. Tests, README and live demo
+- [ ] 11. Mobile app with React Native
 
 ## Folder structure
 
@@ -28,10 +29,15 @@ docs/          this journal
 public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
-  App.tsx      the first component
-  index.css    base styles for the whole page
+  App.tsx      the page: puts the components together
+  index.css    global styles and our colors
+  components/
+    Header.tsx       the green bar at the top
+    SummaryCard.tsx  one card with a label and an amount
 index.html     the only HTML page
 ```
+
+Each component has its styles beside it, in a file with the same name: `Header.tsx` uses `Header.module.css`.
 
 ### Planned
 
@@ -39,9 +45,8 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 | Folder | What goes in it | First needed |
 | --- | --- | --- |
-| `src/components/` | Pieces of the screen, such as the header or a transaction row | Step 2 |
 | `src/domain/` | Types and money calculations, with no React and no browser code | Step 3 |
-| `src/storage/` | Code that saves and loads data in the browser | Step 6 |
+| `src/storage/` | Code that saves and loads data in the browser | Step 7 |
 
 `domain` stays separate so that the mobile app can reuse it. React Native can run plain TypeScript, but it has no HTML or CSS, so the screens need to be written again.
 
@@ -61,4 +66,18 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 
 ### Step 2: layout and styling
 
-To decide before we start: how to write the styles. The main options are CSS Modules, Tailwind CSS and styled-components.
+**Yarn instead of npm.** Both install the same libraries from the same `package.json`, and Yarn is the one we prefer. We use Yarn 1, the version that `npm install --global yarn` gives you. The exact versions are now in `yarn.lock` instead of `package-lock.json`. We keep only one lock file, because two could disagree about the versions.
+
+**CSS Modules first, Tailwind CSS later.** We start with normal CSS to practice how it works. In step 5, after the list and the form exist, we rewrite the styles with Tailwind and compare the two on real components.
+
+**One CSS file per component.** Vite adds a unique code to each class name, so `.card` in one file cannot affect `.card` in another. In the browser it looks like `_card_1a2b3_1`.
+
+**CSS variables for the colors.** `index.css` defines names such as `--color-brand` and `--color-income`. If we change a color there, it changes everywhere it is used.
+
+**Global CSS only for global things.** `index.css` holds the variables, the page background and font, and the removal of the browser's default margins. Everything else belongs to a component.
+
+**Phone first.** The normal rules are for small screens. `@media (min-width: 40rem)` then puts the cards side by side from 640 pixels wide.
+
+**One component for the three cards.** `SummaryCard` receives the label, value and tone as props, so the design of the card lives in one place. The tone has the same name as a CSS class, so `styles[tone]` picks the color.
+
+**Fixed amounts for now.** The cards show 0.00 until step 6, when we calculate them from the transactions.

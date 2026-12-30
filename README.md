@@ -8,16 +8,16 @@ See the [project journal](docs/JOURNAL.md) for the progress, the folder structur
 
 ## Run it locally
 
-You need Node.js 22.12 or newer.
+You need Node.js 22.12 or newer and [Yarn](https://classic.yarnpkg.com). If you don't have Yarn, run `npm install --global yarn`.
 
 ```bash
-npm install
-npm run dev
+yarn
+yarn dev
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the development server |
-| `npm run build` | Checks the types and creates the production files in `dist` |
-| `npm run lint` | Looks for common mistakes in the code |
-| `npm run preview` | Serves the production files locally |
+| `yarn dev` | Starts the development server |
+| `yarn build` | Checks the types and creates the production files in `dist` |
+| `yarn lint` | Looks for common mistakes in the code |
+| `yarn preview` | Serves the production files locally |
