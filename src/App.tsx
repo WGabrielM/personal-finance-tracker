@@ -1,12 +1,22 @@
+import { useState } from 'react'
 import styles from './App.module.css'
 import { Header } from './components/Header'
 import { SummaryCard } from './components/SummaryCard'
+import { TransactionForm } from './components/TransactionForm'
 import { TransactionList } from './components/TransactionList'
 import { sampleTransactions } from './data/sampleTransactions'
 import { formatMoney } from './domain/format'
 import { sortNewestFirst } from './domain/transaction'
+import type { NewTransaction } from './domain/transactionForm'
 
 function App() {
+  const [transactions, setTransactions] = useState(sampleTransactions)
+
+  function addTransaction(newTransaction: NewTransaction) {
+    const transaction = { ...newTransaction, id: crypto.randomUUID() }
+    setTransactions((current) => [transaction, ...current])
+  }
+
   return (
     <>
       <Header />
@@ -20,8 +30,13 @@ function App() {
         </dl>
 
         <section className={styles.panel}>
+          <h2 className={styles.panelTitle}>New transaction</h2>
+          <TransactionForm onAdd={addTransaction} />
+        </section>
+
+        <section className={styles.panel}>
           <h2 className={styles.panelTitle}>Transactions</h2>
-          <TransactionList transactions={sortNewestFirst(sampleTransactions)} />
+          <TransactionList transactions={sortNewestFirst(transactions)} />
         </section>
       </main>
     </>

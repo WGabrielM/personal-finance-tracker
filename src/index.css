@@ -2,6 +2,7 @@
 
 :root {
   --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
   --color-income: #15803d;
   --color-expense: #b91c1c;
   --color-text: #0f172a;
@@ -9,6 +10,7 @@
   --color-page: #f1f5f9;
   --color-surface: #ffffff;
   --color-border: #e2e8f0;
+  --color-control-border: #64748b;
 
   --shadow-card: 0 4px 8px rgb(15 23 42 / 0.12);
   --page-width: 64rem;

@@ -11,7 +11,7 @@ A step is checked in its own pull request, so on `main` a checked step is a merg
 - [x] 1. Project setup
 - [x] 2. Layout and styling with CSS Modules
 - [x] 3. Transaction types and list
-- [ ] 4. Add form with validation
+- [x] 4. Add form with validation
 - [ ] 5. Move the styles to Tailwind CSS
 - [ ] 6. Shared state and totals
 - [ ] 7. Saving in the browser
@@ -29,18 +29,21 @@ docs/          this journal
 public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
-  App.tsx      the page: puts the components together
+  App.tsx      the page: holds the transactions and puts the components together
   index.css    global styles and our colors
   components/
     Header.tsx           the green bar at the top
     SummaryCard.tsx      one card with a label and an amount
     TransactionList.tsx  the list, or a message when it is empty
     TransactionItem.tsx  one line of the list
+    TransactionForm.tsx  the form to add a transaction
+    FormField.tsx        a label, a field and its error message
   domain/
     transaction.ts       what a transaction is, and how to sort them
+    transactionForm.ts   checks what was typed in the form
     format.ts            turns cents and dates into text
   data/
-    sampleTransactions.ts  invented data, until the form exists
+    sampleTransactions.ts  invented data, until step 7 saves real data
 index.html     the only HTML page
 ```
 
@@ -105,3 +108,21 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 **A sign as well as a color.** `+` and `-` make the difference clear to people who cannot tell the green from the red.
 
 **Brazilian real, English format.** The interface is in English, so amounts look like `R$1,650.00`. Both settings are at the top of `domain/format.ts`.
+
+### Step 4: add form with validation
+
+**The list of transactions lives in `App`.** The form adds to it and the list shows it, so it belongs to the component above both. The form does not change the list itself. It calls `onAdd`, and `App` does the rest.
+
+**React controls the fields.** Each field shows a value from `useState` and updates it on every key press. The screen and the data always match, and clearing the form is just setting new values.
+
+**No form library.** React Hook Form and Zod are common in real projects, and worth learning. With only five fields, plain React is enough, and it shows what those libraries do for us.
+
+**The rules are outside the component.** `validateTransactionForm` receives what was typed and returns either a valid transaction or the error messages. It has no React in it, so the mobile app can use the same rules and we can test them easily.
+
+**Form values are text, transactions are not.** `TransactionFormValues` has the amount as text, because that is what people type. Only a checked value becomes a `Transaction`, with cents and a real category.
+
+**The amount accepts a dot or a comma.** `12.50` and `12,50` both work. Thousands separators do not, because `1,650` could mean two different amounts. We read the digits directly instead of multiplying by 100, because `1.1 * 100` gives `110.00000000000001`.
+
+**Our own error messages.** `noValidate` turns off the browser's messages, which look different in every browser. `aria-invalid` and `aria-describedby` let a screen reader announce ours.
+
+**Adding makes a new array.** `[transaction, ...current]` creates a new list. React notices a change when it receives a new array, not when we `push` into the old one.
