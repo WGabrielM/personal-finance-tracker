@@ -1,6 +1,6 @@
 import type { Transaction } from '../domain/transaction'
 
-/** Invented data to build the list with. The form replaces it in step 4. */
+/** Invented data to start the list with, until step 7 saves the real transactions. */
 export const sampleTransactions: Transaction[] = [
   {
     id: '1',

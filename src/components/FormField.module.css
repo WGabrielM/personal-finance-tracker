@@ -1,0 +1,17 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  /* Lets the field get narrower than its content inside the grid. */
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.error {
+  color: var(--color-expense);
+  font-size: 0.875rem;
+}
