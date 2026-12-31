@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import styles from './FormField.module.css'
 
 type FormFieldProps = {
   id: string
@@ -10,13 +9,13 @@ type FormFieldProps = {
 
 export function FormField({ id, label, error, children }: FormFieldProps) {
   return (
-    <div className={styles.field}>
-      <label className={styles.label} htmlFor={id}>
+    <div className="flex min-w-0 flex-col gap-1">
+      <label className="text-sm font-medium" htmlFor={id}>
         {label}
       </label>
       {children}
       {error && (
-        <p className={styles.error} id={`${id}-error`}>
+        <p className="text-sm text-expense" id={`${id}-error`}>
           {error}
         </p>
       )}

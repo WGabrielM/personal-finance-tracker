@@ -12,7 +12,7 @@ A step is checked in its own pull request, so on `main` a checked step is a merg
 - [x] 2. Layout and styling with CSS Modules
 - [x] 3. Transaction types and list
 - [x] 4. Add form with validation
-- [ ] 5. Move the styles to Tailwind CSS
+- [x] 5. Move the styles to Tailwind CSS
 - [ ] 6. Shared state and totals
 - [ ] 7. Saving in the browser
 - [ ] 8. Filters and search
@@ -30,10 +30,11 @@ public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
   App.tsx      the page: holds the transactions and puts the components together
-  index.css    global styles and our colors
+  index.css    loads Tailwind and defines our colors
   components/
     Header.tsx           the green bar at the top
     SummaryCard.tsx      one card with a label and an amount
+    Panel.tsx            a white box with a title
     TransactionList.tsx  the list, or a message when it is empty
     TransactionItem.tsx  one line of the list
     TransactionForm.tsx  the form to add a transaction
@@ -47,7 +48,7 @@ src/
 index.html     the only HTML page
 ```
 
-Each component has its styles beside it, in a file with the same name: `Header.tsx` uses `Header.module.css`.
+The styles are Tailwind classes inside each component, so there is only one CSS file.
 
 ### Planned
 
@@ -126,3 +127,29 @@ This is a proposal. We create each folder only when a step needs it, and we can 
 **Our own error messages.** `noValidate` turns off the browser's messages, which look different in every browser. `aria-invalid` and `aria-describedby` let a screen reader announce ours.
 
 **Adding makes a new array.** `[transaction, ...current]` creates a new list. React notices a change when it receives a new array, not when we `push` into the old one.
+
+### Step 5: move the styles to Tailwind CSS
+
+**The same page, written another way.** We changed how the styles are written, not the design. Only small spacing details differ, because we now use Tailwind's standard line heights and shadow.
+
+What we noticed when comparing the two:
+
+| | CSS Modules | Tailwind CSS |
+| --- | --- | --- |
+| Where the styles are | In a second file for each component | In the JSX, beside the element |
+| Names | We invent them, such as `.panelTitle` | No names to invent |
+| Sizes and spacing | Any value we type | A fixed scale: `p-5` is 1.25rem |
+| Larger screens | A separate `@media` block | A prefix: `sm:grid-cols-3` |
+| Error border | `.control[aria-invalid='true']` | `aria-invalid:border-expense` |
+| CSS sent to the browser, compressed | 1.2 kB | 3.2 kB |
+| Harder part | Jumping between two files | Reading long class lists |
+
+Tailwind's CSS is larger here because it includes a reset for browser styles. It grows slowly after that, because components share the same classes.
+
+**Our own color names stay.** `@theme` in `index.css` defines `brand`, `income` and `expense`, and Tailwind creates classes such as `text-income` from them. The grays come from Tailwind's own palette.
+
+**Repeated styles become a component.** Two white boxes had the same classes, so we created `Panel`. In Tailwind, a component is usually the way to share styles, instead of a CSS class.
+
+**The form fields share a constant.** The fields are three inputs and one select, so a component would not make them simpler. `controlClasses` keeps their classes in one place.
+
+**Full class names in the code.** Tailwind reads our files as text to find the classes we use. It would not find a name built in pieces, such as `text-${tone}`, so we keep the full names in objects such as `toneClasses`.

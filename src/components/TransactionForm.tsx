@@ -8,11 +8,15 @@ import type {
   TransactionFormValues,
 } from '../domain/transactionForm'
 import { FormField } from './FormField'
-import styles from './TransactionForm.module.css'
 
 type TransactionFormProps = {
   onAdd: (transaction: NewTransaction) => void
 }
+
+// The four fields look the same, so they share these classes.
+const controlClasses =
+  'h-11 w-full rounded-lg border border-slate-500 bg-white px-3 aria-invalid:border-expense ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
 
 function getEmptyValues(): TransactionFormValues {
   return { description: '', amount: '', type: 'expense', category: '', date: getToday() }
@@ -51,11 +55,16 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <fieldset className={styles.types}>
-        <legend className={styles.legend}>Type</legend>
-        <label className={styles.type}>
+    <form
+      className="mt-4 grid gap-4 sm:grid-cols-2 sm:items-start"
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <fieldset className="flex gap-6 sm:col-span-full">
+        <legend className="text-sm font-medium">Type</legend>
+        <label className="flex items-center gap-2 py-1">
           <input
+            className="accent-brand"
             type="radio"
             name="type"
             checked={values.type === 'expense'}
@@ -63,8 +72,9 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
           />
           Expense
         </label>
-        <label className={styles.type}>
+        <label className="flex items-center gap-2 py-1">
           <input
+            className="accent-brand"
             type="radio"
             name="type"
             checked={values.type === 'income'}
@@ -76,7 +86,7 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
 
       <FormField id="description" label="Description" error={errors.description}>
         <input
-          className={styles.control}
+          className={controlClasses}
           id="description"
           value={values.description}
           onChange={(event) => updateValues({ description: event.target.value })}
@@ -86,7 +96,7 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
 
       <FormField id="amount" label="Amount (R$)" error={errors.amount}>
         <input
-          className={styles.control}
+          className={controlClasses}
           id="amount"
           inputMode="decimal"
           placeholder="0.00"
@@ -98,7 +108,7 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
 
       <FormField id="category" label="Category" error={errors.category}>
         <select
-          className={styles.control}
+          className={controlClasses}
           id="category"
           value={values.category}
           onChange={(event) => updateValues({ category: event.target.value })}
@@ -113,7 +123,7 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
 
       <FormField id="date" label="Date" error={errors.date}>
         <input
-          className={styles.control}
+          className={controlClasses}
           id="date"
           type="date"
           value={values.date}
@@ -122,7 +132,10 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
         />
       </FormField>
 
-      <button className={styles.submit} type="submit">
+      <button
+        className="h-11 cursor-pointer rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:justify-self-start"
+        type="submit"
+      >
         Add transaction
       </button>
     </form>
