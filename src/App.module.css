@@ -23,12 +23,6 @@
   font-weight: 600;
 }
 
-.empty {
-  padding: 2.5rem 0;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
 @media (min-width: 40rem) {
   .summary {
     grid-template-columns: repeat(3, 1fr);
