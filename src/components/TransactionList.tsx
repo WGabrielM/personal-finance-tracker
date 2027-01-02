@@ -1,6 +1,5 @@
 import type { Transaction } from '../domain/transaction'
 import { TransactionItem } from './TransactionItem'
-import styles from './TransactionList.module.css'
 
 type TransactionListProps = {
   transactions: Transaction[]
@@ -8,11 +7,11 @@ type TransactionListProps = {
 
 export function TransactionList({ transactions }: TransactionListProps) {
   if (transactions.length === 0) {
-    return <p className={styles.empty}>No transactions yet.</p>
+    return <p className="py-10 text-center text-slate-600">No transactions yet.</p>
   }
 
   return (
-    <ul className={styles.list}>
+    <ul className="mt-2 divide-y divide-slate-200">
       {transactions.map((transaction) => (
         <TransactionItem key={transaction.id} transaction={transaction} />
       ))}

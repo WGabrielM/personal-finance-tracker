@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import styles from './App.module.css'
 import { Header } from './components/Header'
+import { Panel } from './components/Panel'
 import { SummaryCard } from './components/SummaryCard'
 import { TransactionForm } from './components/TransactionForm'
 import { TransactionList } from './components/TransactionList'
@@ -21,23 +21,22 @@ function App() {
     <>
       <Header />
 
-      <main className={styles.main}>
+      {/* The negative margin pulls the cards up over the header. */}
+      <main className="mx-auto -mt-12 max-w-5xl px-4 pb-12">
         {/* Fixed values for now. Step 6 calculates them from the transactions. */}
-        <dl className={styles.summary}>
+        <dl className="grid gap-4 sm:grid-cols-3">
           <SummaryCard label="Income" value={formatMoney(0)} tone="income" />
           <SummaryCard label="Expenses" value={formatMoney(0)} tone="expense" />
           <SummaryCard label="Balance" value={formatMoney(0)} />
         </dl>
 
-        <section className={styles.panel}>
-          <h2 className={styles.panelTitle}>New transaction</h2>
+        <Panel title="New transaction">
           <TransactionForm onAdd={addTransaction} />
-        </section>
+        </Panel>
 
-        <section className={styles.panel}>
-          <h2 className={styles.panelTitle}>Transactions</h2>
+        <Panel title="Transactions">
           <TransactionList transactions={sortNewestFirst(transactions)} />
-        </section>
+        </Panel>
       </main>
     </>
   )
