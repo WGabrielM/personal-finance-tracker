@@ -13,7 +13,7 @@ A step is checked in its own pull request, so on `main` a checked step is a merg
 - [x] 3. Transaction types and list
 - [x] 4. Add form with validation
 - [x] 5. Move the styles to Tailwind CSS
-- [ ] 6. Shared state and totals
+- [x] 6. Shared state and totals
 - [ ] 7. Saving in the browser
 - [ ] 8. Filters and search
 - [ ] 9. Charts by category
@@ -29,10 +29,11 @@ docs/          this journal
 public/        files served as they are, such as the favicon
 src/
   main.tsx     starts React
-  App.tsx      the page: holds the transactions and puts the components together
+  App.tsx      the page: puts the components together
   index.css    loads Tailwind and defines our colors
   components/
     Header.tsx           the green bar at the top
+    Summary.tsx          the three cards with the totals
     SummaryCard.tsx      one card with a label and an amount
     Panel.tsx            a white box with a title
     TransactionList.tsx  the list, or a message when it is empty
@@ -42,7 +43,12 @@ src/
   domain/
     transaction.ts       what a transaction is, and how to sort them
     transactionForm.ts   checks what was typed in the form
+    transactionsReducer.ts  how the list changes when we add or delete
+    totals.ts            income, expenses and balance
     format.ts            turns cents and dates into text
+  state/
+    TransactionsProvider.tsx  holds the list and shares it
+    transactionsContext.ts    the useTransactions hook that reads it
   data/
     sampleTransactions.ts  invented data, until step 7 saves real data
 index.html     the only HTML page
@@ -153,3 +159,19 @@ Tailwind's CSS is larger here because it includes a reset for browser styles. It
 **The form fields share a constant.** The fields are three inputs and one select, so a component would not make them simpler. `controlClasses` keeps their classes in one place.
 
 **Full class names in the code.** Tailwind reads our files as text to find the classes we use. It would not find a name built in pieces, such as `text-${tone}`, so we keep the full names in objects such as `toneClasses`.
+
+### Step 6: shared state and totals
+
+**Context shares the list.** Before, `App` held the transactions and passed them down with props. Now the cards, the form, the list and each delete button need them. With context, each component calls `useTransactions()` and gets what it needs, without props passing through components that do not use them.
+
+**A reducer describes the changes.** `transactionsReducer` receives the list and an action, such as `{ type: 'deleted', id }`, and returns the next list. All the ways to change the list are in one place. It is plain TypeScript, so the mobile app can reuse it.
+
+**The reducer is pure.** The same input always gives the same result. That is why the provider creates the random id before calling `dispatch`. In development, `StrictMode` runs reducers twice to help us notice when one is not pure.
+
+**Totals are calculated, not stored.** The list is the only source of truth, and `calculateTotals` works out the rest on every render. If we also stored the totals, we could forget to update them and show a wrong balance.
+
+**Components use our functions, not `dispatch`.** They call `addTransaction` and `deleteTransaction`. If we replace the reducer one day, the components stay the same.
+
+**The hook fails with a clear message.** If a component uses `useTransactions` outside the provider, the error says so, instead of something like "cannot read properties of null".
+
+**Deleting has no confirmation yet.** Nothing is saved at this point, so a mistake costs little. We should think about it again in step 7.

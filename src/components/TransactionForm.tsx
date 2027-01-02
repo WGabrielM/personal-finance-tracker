@@ -2,16 +2,9 @@ import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { CATEGORIES } from '../domain/transaction'
 import { getToday, validateTransactionForm } from '../domain/transactionForm'
-import type {
-  NewTransaction,
-  TransactionFormErrors,
-  TransactionFormValues,
-} from '../domain/transactionForm'
+import type { TransactionFormErrors, TransactionFormValues } from '../domain/transactionForm'
+import { useTransactions } from '../state/transactionsContext'
 import { FormField } from './FormField'
-
-type TransactionFormProps = {
-  onAdd: (transaction: NewTransaction) => void
-}
 
 // The four fields look the same, so they share these classes.
 const controlClasses =
@@ -22,7 +15,8 @@ function getEmptyValues(): TransactionFormValues {
   return { description: '', amount: '', type: 'expense', category: '', date: getToday() }
 }
 
-export function TransactionForm({ onAdd }: TransactionFormProps) {
+export function TransactionForm() {
+  const { addTransaction } = useTransactions()
   const [values, setValues] = useState(getEmptyValues)
   const [errors, setErrors] = useState<TransactionFormErrors>({})
 
@@ -41,7 +35,7 @@ export function TransactionForm({ onAdd }: TransactionFormProps) {
       return
     }
 
-    onAdd(result.transaction)
+    addTransaction(result.transaction)
     setErrors({})
     // Keep the type and date, because people often add several on the same day.
     updateValues({ description: '', amount: '', category: '' })
